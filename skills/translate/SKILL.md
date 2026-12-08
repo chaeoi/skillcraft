@@ -5,7 +5,7 @@ metadata:
   short-description: 学术论文与工程技术文献高保真翻译技能
 ---
 
-# 学术论文与工程技术文献翻译技能 (Academic Paper Translation Craft)
+# translate
 
 本技能专注于**高严谨度学术论文、外文专利与工程技术规范的端到端翻译、图表原貌复原、公式数学建模与交付级 Word (`.docx`) 排版**。
 

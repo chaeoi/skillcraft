@@ -1,4 +1,7 @@
-display_name: Word
-short_description: Word (DOCX) 权威工程报告排版格式系统与矢量公式排版规范
-default_prompt: |
-  使用 $word 按照标准工程技术报告排版系统（Word 默认 A4 与常规边距、黑体标题梯队、宋体小四号首行缩进 2 字符两端对齐、单倍行距、学术三线表、Consolas 代码清单框及居中题注），对 Word 文档进行专业排版与格式生成。
+interface:
+  display_name: "word"
+  short_description: "Word (DOCX) 权威工程报告排版格式系统与矢量公式排版规范"
+  brand_color: "#2D8CFF"
+  default_prompt: "使用 word 技能 按照标准工程技术报告排版系统（Word 默认 A4 与常规边距、黑体标题梯队、宋体小四号首行缩进 2 字符两端对齐、单倍行距、学术三线表、Consolas 代码清单框及居中题注），对 Word 文档进行专业排版与格式生成。"
+policy:
+  allow_implicit_invocation: true

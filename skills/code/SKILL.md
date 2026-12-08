@@ -5,7 +5,7 @@ metadata:
   short-description: 实用主义 Vibe Coding 开发与工程架构规范
 ---
 
-# 代码编写与架构工程规范 (Code Craft & Architecture)
+# code
 
 遵循实用主义开发哲学与工程习惯。本技能适用于代码编写、系统设计、重构、测试验证及文档交付。
 

@@ -1,0 +1,7 @@
+interface:
+  display_name: "cad"
+  short_description: "修整机械实体轮廓，验证运动与装配，复查 STEP 及工程附图"
+  brand_color: "#2D8CFF"
+  default_prompt: "使用 cad 技能从现有整机基线优化机械零件，核对加工、装拆、传力和全行程干涉。"
+policy:
+  allow_implicit_invocation: true

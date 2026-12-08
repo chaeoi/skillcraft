@@ -25,45 +25,63 @@ for item in "${SKILLS_DIR}"/*; do
     CHECKED=$((CHECKED + 1))
     echo -n "Checking skill [${skill_name}]... "
 
-    # 1. Check SKILL.md existence
-    if [[ ! -f "${item}/SKILL.md" ]]; then
-      echo "FAIL: SKILL.md missing"
+    if ! output="$(python3 - "${item}" 2>&1 <<'PY'
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+folder = Path(sys.argv[1])
+name = folder.name
+if not re.fullmatch(r"[a-z][a-z0-9]*", name):
+    sys.exit("Skill directory name must be a lowercase English identifier")
+
+for relative in ("SKILL.md", "README.md", "agents/openai.yaml"):
+    if not (folder / relative).is_file():
+        sys.exit(f"{relative} is missing")
+if not (folder / "references").is_dir():
+    sys.exit("references/ is missing")
+
+skill = (folder / "SKILL.md").read_text(encoding="utf-8")
+frontmatter = re.match(r"^---\n(.*?)\n---[ \t]*(?:\n|$)", skill, re.DOTALL)
+if frontmatter is None:
+    sys.exit("SKILL.md is missing YAML frontmatter")
+
+try:
+    definition = yaml.safe_load(frontmatter[1])
+    metadata = yaml.safe_load((folder / "agents/openai.yaml").read_text(encoding="utf-8"))
+except yaml.YAMLError as error:
+    sys.exit(f"Invalid YAML: {error}")
+
+if not isinstance(definition, dict) or definition.get("name") != name:
+    sys.exit(f"SKILL.md name must match the directory name: {name}")
+if not isinstance(definition.get("description"), str) or not definition["description"].strip():
+    sys.exit("SKILL.md description must be a nonempty string")
+
+interface = metadata.get("interface") if isinstance(metadata, dict) else None
+if not isinstance(interface, dict):
+    sys.exit("agents/openai.yaml must define an interface mapping")
+if interface.get("display_name") != name:
+    sys.exit(f"interface.display_name must match the directory name: {name}")
+for field in ("short_description", "brand_color", "default_prompt"):
+    if not isinstance(interface.get(field), str) or not interface[field].strip():
+        sys.exit(f"interface.{field} must be a nonempty string")
+
+policy = metadata.get("policy", {})
+if not isinstance(policy, dict) or not isinstance(policy.get("allow_implicit_invocation", True), bool):
+    sys.exit("policy.allow_implicit_invocation must be a boolean")
+PY
+)"; then
+      echo "FAIL: ${output}"
       FAILED=$((FAILED + 1))
       continue
     fi
 
-    # 2. Run Python quick_validate if available
-    if [[ -f "${SYSTEM_VALIDATOR}" ]]; then
-      if ! output="$(python3 "${SYSTEM_VALIDATOR}" "${item}" 2>&1)"; then
-        echo "FAIL: ${output}"
-        FAILED=$((FAILED + 1))
-        continue
-      fi
-    else
-      # Fallback inline python validator
-      if ! python3 -c "
-import sys, re, yaml
-from pathlib import Path
-content = Path('${item}/SKILL.md').read_text()
-m = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
-if not m:
-    sys.exit('Missing or invalid YAML frontmatter')
-data = yaml.safe_load(m.group(1))
-assert 'name' in data and 'description' in data, 'Missing name or description'
-" 2>&1; then
-        echo "FAIL: frontmatter validation failed"
-        FAILED=$((FAILED + 1))
-        continue
-      fi
-    fi
-
-    # 3. Check agents/openai.yaml if present
-    if [[ -f "${item}/agents/openai.yaml" ]]; then
-      if ! python3 -c "import yaml, sys; yaml.safe_load(open('${item}/agents/openai.yaml'))" 2>/dev/null; then
-        echo "FAIL: Invalid YAML in agents/openai.yaml"
-        FAILED=$((FAILED + 1))
-        continue
-      fi
+    if [[ -f "${SYSTEM_VALIDATOR}" ]] && ! output="$(python3 "${SYSTEM_VALIDATOR}" "${item}" 2>&1)"; then
+      echo "FAIL: ${output}"
+      FAILED=$((FAILED + 1))
+      continue
     fi
 
     echo "OK"

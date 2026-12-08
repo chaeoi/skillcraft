@@ -1,4 +1,4 @@
-# Word 专业排版与工程格式规范技能 (`word`)
+# word
 
 本技能专注于 **Word (`.docx`) 及正式工程技术报告、设计规范的排版体系与格式规范**。
 
@@ -26,6 +26,18 @@ skills/word/
 └── references/
     ├── guide.md              # Word 标准工程报告排版与格式指南
     └── math_omml.md          # Word 原生公式 (OMML) 排版避坑实战手册
+```
+
+## 安装和调用
+
+在 Skillcraft 根目录运行。
+
+```bash
+./scripts/install.sh --link word
+```
+
+```text
+使用 word 技能检查当前文档的页边距、标题样式、正文缩进、三线表和原生 OMML 公式。
 ```
 
 ## 参考规范

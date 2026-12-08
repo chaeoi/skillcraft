@@ -20,13 +20,14 @@
 
 - **直观单单词命名**：技能与目录名称统一采用直观单单词（如 `ppt`、`code`、`word`）或无连字符连续单词（如 `styleguide`），严禁使用 `-` 连字符。
 - **目录即技能**：`skills/` 下的子目录名称必须与该目录下 `SKILL.md` 中 frontmatter 的 `name` 字段完全一致。
+- Codex 界面展示名与目录名一致，例如 `cad`、`code`。文档和默认提示词使用自然语言，例如「使用 cad 技能」。技能选择器的用法集中在仓库 README。
 
 ## 技能结构要求
 
 每个独立技能均需符合 Codex 技能标准：
 
 1. `SKILL.md`：必须存在且包含合法的 YAML frontmatter（包含 `name`、`description`）。
-2. `agents/openai.yaml`：定义 Codex 界面展示名、品牌色及默认提示词（如 `$ppt`、`$code`）。
+2. `agents/openai.yaml` 在 `interface` 下定义展示名、简短说明、品牌色和默认提示词。调用策略写在 `policy` 下。
 3. `references/`：详细规范和深入文档放入此目录，供按需读取，保持 `SKILL.md` 入口精炼。
 4. `README.md`：每个技能需附带清晰的中文说明与安装示例。
 

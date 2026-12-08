@@ -5,7 +5,7 @@ metadata:
   short-description: Word (DOCX) 权威工程报告排版格式系统与矢量公式排版规范
 ---
 
-# Word 专业排版与工程格式规范技能 (Word Layout & Formatting Craft)
+# word
 
 本技能专注于 **Word (`.docx`) 及正式工程技术报告、设计规范的排版体系与格式规范**。
 

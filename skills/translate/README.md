@@ -1,4 +1,4 @@
-# 学术论文与工程文献翻译技能 (Translate)
+# translate
 
 面向 Codex 与技术团队的高严谨度学术论文、外文专利与工程技术文献端到端翻译与标准排版技能。
 
@@ -44,19 +44,21 @@ skills/translate/
 
 ---
 
-## 触发与使用
+## 安装和调用
 
-### 提示词触发
+在 Skillcraft 根目录运行。
 
-在会话中直接输入：
-
-```text
-使用 $translate 翻译 papers/originals/ 下的新增论文，生成 Markdown 工作稿与 Word 交付件
+```bash
+./scripts/install.sh --link translate
 ```
 
-或者自然语言触发：
-- “请帮我翻译这篇论文，提取其中的高清插图并导出为符合标准排版的 Word 文档。”
-- “检查翻译件中图片显示不全和排版过大的问题并修复。”
+```text
+使用 translate 技能翻译 papers/originals/ 下的新增论文，生成 Markdown 工作稿与 Word 交付件。
+```
+
+```text
+使用 translate 技能修复译文里显示不全的图和过大的版面占比。
+```
 
 ---
 
